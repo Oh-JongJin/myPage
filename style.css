@@ -1,0 +1,117 @@
+/* Neumorphism Style with Theme Support */
+
+:root {
+    --bg-color: #e0e5ec;
+    --shadow-light: #ffffff;
+    --shadow-dark: #a3b1c6;
+    --primary-color: #4a90e2;
+    --text-color: #313639;
+    --card-radius: 20px;
+}
+
+/* Dark Theme Variables */
+.dark-theme {
+    --bg-color: #1a1c1e;
+    --shadow-light: #25282b;
+    --shadow-dark: #101214;
+    --primary-color: #64b5f6;
+    --text-color: #e1e2e1;
+}
+
+[data-testid="stAppViewContainer"] {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+[data-testid="stHeader"] {
+    background-color: transparent !important;
+}
+
+/* Card Style */
+.n-card {
+    background: var(--bg-color);
+    border-radius: var(--card-radius);
+    box-shadow: 9px 9px 16px var(--shadow-dark), 
+                -9px -9px 16px var(--shadow-light);
+    padding: 2rem;
+    margin: 1rem 0;
+    transition: all 0.3s ease;
+    border: none;
+    color: var(--text-color);
+}
+
+.n-card:hover {
+    box-shadow: inset 9px 9px 16px var(--shadow-dark), 
+                inset -9px -9px 16px var(--shadow-light);
+    transform: translateY(-2px);
+}
+
+/* GNB Navigation */
+.stSideBar {
+    background-color: var(--bg-color) !important;
+    box-shadow: 5px 0 15px var(--shadow-dark);
+}
+
+/* Button Styling */
+.stButton > button {
+    border-radius: 12px;
+    background: var(--bg-color);
+    box-shadow: 5px 5px 10px var(--shadow-dark), 
+                -5px -5px 10px var(--shadow-light);
+    border: none;
+    color: var(--text-color);
+    font-weight: 600;
+    transition: all 0.2s ease;
+    padding: 0.5rem 1rem;
+}
+
+.stButton > button:hover {
+    box-shadow: inset 3px 3px 5px var(--shadow-dark), 
+                inset -3px -3px 5px var(--shadow-light);
+    color: var(--primary-color);
+}
+
+/* Input Styling */
+.stTextInput > div > div > input, 
+.stTextArea > div > div > textarea {
+    border-radius: 12px !important;
+    background: var(--bg-color) !important;
+    box-shadow: inset 5px 5px 10px var(--shadow-dark), 
+                inset -5px -5px 10px var(--shadow-light) !important;
+    border: none !important;
+    color: var(--text-color) !important;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Dashboard Metrics */
+.metric-card {
+    background: var(--bg-color);
+    border-radius: 15px;
+    box-shadow: 6px 6px 12px var(--shadow-dark), 
+                -6px -6px 12px var(--shadow-light);
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--text-color);
+}
+
+/* Markdown Color Fix for Dark Mode */
+.dark-theme [data-testid="stMarkdownContainer"] p, 
+.dark-theme [data-testid="stMarkdownContainer"] h1, 
+.dark-theme [data-testid="stMarkdownContainer"] h2, 
+.dark-theme [data-testid="stMarkdownContainer"] h3 {
+    color: var(--text-color) !important;
+}

@@ -1,0 +1,6 @@
+streamlit
+PyGithub
+pandas
+openai
+google-generativeai
+python-dotenv
