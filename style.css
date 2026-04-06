@@ -49,9 +49,10 @@
 }
 
 /* GNB Navigation */
-.stSideBar {
+[data-testid="stSidebar"], [data-testid="stSidebar"] > div, .stSidebar {
     background-color: var(--bg-color) !important;
     box-shadow: 5px 0 15px var(--shadow-dark);
+    color: var(--text-color) !important;
 }
 
 /* Button Styling */
@@ -64,12 +65,32 @@
     color: var(--text-color);
     font-weight: 600;
     transition: all 0.2s ease;
-    padding: 0.5rem 1rem;
+    padding: 0.6rem 1.2rem;
+    width: 100%;
+    height: auto;
+    min-height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    white-space: pre-wrap; /* allow newlines in buttons */
 }
 
-.stButton > button:hover {
-    box-shadow: inset 3px 3px 5px var(--shadow-dark), 
-                inset -3px -3px 5px var(--shadow-light);
+/* Home Card Button Styling (Primary Buttons) */
+.stButton > button[kind="primary"] {
+    height: 280px !important;
+    font-size: 1.25rem;
+    flex-direction: column;
+    padding: 3rem;
+    line-height: 1.6;
+    background: var(--bg-color); /* Overriding default primary color */
+    color: var(--primary-color);
+    box-shadow: 9px 9px 16px var(--shadow-dark), 
+                -9px -9px 16px var(--shadow-light);
+}
+
+.stButton > button[kind="primary"]:hover {
+    box-shadow: inset 9px 9px 16px var(--shadow-dark), 
+                inset -9px -9px 16px var(--shadow-light);
     color: var(--primary-color);
 }
 
@@ -82,6 +103,14 @@
                 inset -5px -5px 10px var(--shadow-light) !important;
     border: none !important;
     color: var(--text-color) !important;
+}
+
+/* Disabled Text Visibility Fix */
+.stTextArea textarea:disabled {
+    color: var(--text-color) !important;
+    -webkit-text-fill-color: var(--text-color) !important;
+    opacity: 1 !important;
+    cursor: default;
 }
 
 /* Hero Section */
@@ -108,10 +137,17 @@
     color: var(--text-color);
 }
 
-/* Markdown Color Fix for Dark Mode */
-.dark-theme [data-testid="stMarkdownContainer"] p, 
-.dark-theme [data-testid="stMarkdownContainer"] h1, 
-.dark-theme [data-testid="stMarkdownContainer"] h2, 
-.dark-theme [data-testid="stMarkdownContainer"] h3 {
+/* Markdown Color Fix for All Themes */
+[data-testid="stMarkdownContainer"] p, 
+[data-testid="stMarkdownContainer"] h1, 
+[data-testid="stMarkdownContainer"] h2, 
+[data-testid="stMarkdownContainer"] h3, 
+[data-testid="stMarkdownContainer"] span,
+[data-testid="stMarkdownContainer"] li {
     color: var(--text-color) !important;
+}
+
+/* Specific fix for text visibility in Light Mode */
+:root [data-testid="stMarkdownContainer"] {
+    color: var(--text-color);
 }
