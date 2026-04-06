@@ -31,6 +31,8 @@ if os.path.exists("data/share_url.txt"):
 gh = GitHubHelper()
 
 # 세션 상태 초기화
+if "menu_choice" not in st.session_state:
+    st.session_state.menu_choice = "Home"
 if "authenticated" not in st.session_state:
     st.session_state.authenticated = False
 
@@ -45,45 +47,28 @@ def log_visit(page_name):
     gh.write_file(log_path, new_content, f"Log visit to {page_name}")
 
 # --- 네비게이션 ---
+def nav_to(page):
+    st.session_state.menu_choice = page
+
 st.sidebar.markdown("# 🚀 My Workspace")
-menu = st.sidebar.radio("Menu", ["Home", "TODO List", "Text Send", "Posts", "Dashboard (Admin)"])
+menu_options = ["Home", "TODO List", "Text Send", "Posts", "Dashboard (Admin)"]
+menu = st.sidebar.radio("Menu", menu_options, key="menu_choice")
 
 # --- Home 페이지 ---
 if menu == "Home":
     log_visit("Home")
     st.markdown('<div class="hero"><h1>Welcome to My Workspace</h1><p>관리하고, 저장하고, 공유하세요.</p></div>', unsafe_allow_html=True)
     
-    col1, col2, col3 = st.columns(3)
+    col1, col2, col3 = st.columns(3, gap="medium")
     
     with col1:
-        st.markdown("""
-        <div class="n-card">
-            <h3>📅 TODO</h3>
-            <p>오늘의 할 일을 확인하고 관리하세요.</p>
-        </div>
-        """, unsafe_allow_html=True)
-        if st.button("Open TODO", key="btn_todo"):
-            st.session_state.menu = "TODO List" # Note: st.sidebar.radio doesn't automatically sync this way easily, but for demo
+        st.button("📅 TODO\n\n오늘의 할 일을 확인하고 관리하세요.", key="goto_todo", use_container_width=True, on_click=nav_to, args=("TODO List",), type="primary")
             
     with col2:
-        st.markdown("""
-        <div class="n-card">
-            <h3>✉️ Text Send</h3>
-            <p>외부에서 텍스트를 빠르게 전송하고 저장하세요.</p>
-        </div>
-        """, unsafe_allow_html=True)
-        if st.button("Open Text Send", key="btn_text"):
-            pass
+        st.button("✉️ Text Send\n\n외부에서 텍스트를 빠르게 전송하세요.", key="goto_text", use_container_width=True, on_click=nav_to, args=("Text Send",), type="primary")
 
     with col3:
-        st.markdown("""
-        <div class="n-card">
-            <h3>📝 posts</h3>
-            <p>기록하고 싶은 글을 남기세요.</p>
-        </div>
-        """, unsafe_allow_html=True)
-        if st.button("Open Posts", key="btn_posts"):
-            pass
+        st.button("📝 Posts\n\n기록하고 싶은 글을 남기세요.", key="goto_posts", use_container_width=True, on_click=nav_to, args=("Posts",), type="primary")
 
 # --- TODO 페이지 ---
 elif menu == "TODO List":
